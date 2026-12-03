@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* HireAnEx amber accent from hireanex.com */
+  --color-brand-50: #fff8f0;
+  --color-brand-100: #feefd9;
+  --color-brand-200: #fcd9a8;
+  --color-brand-300: #f9bd6f;
+  --color-brand-400: #f59a3c;
+  --color-brand-500: #f59a3c;
+  --color-brand-600: #e07f1f;
+  --color-brand-700: #ba6318;
+  --color-brand-800: #944f18;
+  --color-brand-900: #1a1206;
+
+  --color-ink-50: #faf8f5;
+  --color-ink-100: #f4f0eb;
+  --color-ink-200: #e6e0d8;
+  --color-ink-300: #cfc6ba;
+  --color-ink-400: #a8a096;
+  --color-ink-500: #7a746c;
+  --color-ink-600: #5c574f;
+  --color-ink-700: #45423c;
+  --color-ink-800: #2e2c28;
+  --color-ink-900: #141821;
+  --color-ink-950: #0b0d12;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f0eb;
+  --color-border: #e6e0d8;
+  --color-accent: #f59a3c;
+  --color-accent-foreground: #1a1206;
+  --color-warning: #9a6700;
+  --color-success: #1f7a3f;
+
+  --color-stage: #0b0d12;
+  --color-stage-2: #141821;
+  --color-on-stage: #f4f0eb;
+  --color-on-stage-muted: #a8a096;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-ink-50 font-sans text-ink-950 antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface-panel {
+    @apply border border-border bg-surface;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
